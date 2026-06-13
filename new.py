@@ -3,24 +3,24 @@ import requests
 import smtplib
 from email.message import EmailMessage
 
-# 1. Fetch Environment Variables (Set these in GitHub Secrets)
+
 API_KEY = os.environ.get('be31b2b00a32423ac5600f50a1f9788b')
-CITY = os.environ.get('CITY', 'Thiruvananthapuram') # Defaults to Thiruvananthapuram
-EMAIL_ADDRESS = os.environ.get('EMAIL_ADDRESS')
-EMAIL_PASSWORD = os.environ.get('EMAIL_PASSWORD')
+CITY = os.environ.get('CITY', 'Thiruvananthapuram') 
+EMAIL_ADDRESS = os.environ.get('anandhubsasuscoding@gmail.com')
+EMAIL_PASSWORD = os.environ.get('anandhu&^**472006')
 
 def get_weather():
-    # Use units=metric to get temperature in Celsius
+   
     url = f"http://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=metric"
     response = requests.get(url)
-    response.raise_for_status() # Raise an error if the API call fails
+    response.raise_for_status() 
     return response.json()
 
 def send_email_alert(temp, weather_desc):
     msg = EmailMessage()
     msg['Subject'] = f"🚨 Weather Alert for {CITY}!"
     msg['From'] = EMAIL_ADDRESS
-    msg['To'] = EMAIL_ADDRESS # Sending to yourself
+    msg['To'] = EMAIL_ADDRESS 
     
     msg.set_content(
         f"Weather Alert!\n\n"
@@ -29,7 +29,7 @@ def send_email_alert(temp, weather_desc):
         f"Stay safe!"
     )
 
-    # Connect to Gmail's SMTP server
+   
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
         smtp.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
         smtp.send_message(msg)
@@ -44,7 +44,7 @@ def main():
         
         print(f"Current temp in {CITY}: {temp}°C, Condition: {weather_desc}")
 
-        # Condition Check: Temp > 35 OR Rain
+       
         if temp > 35 or 'rain' in weather_main or 'drizzle' in weather_main:
             print("Conditions met. Sending alert...")
             send_email_alert(temp, weather_desc)
